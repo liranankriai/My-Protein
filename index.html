@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מעקב חלבון יומי</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>היום</span>
+      </button>
+      <button class="nav-btn" data-screen="foods">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+        <span>מאגר מזון</span>
+      </button>
+      <button class="nav-btn" data-screen="settings">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>הגדרות</span>
+      </button>
+    </nav>
+
+    <!-- Home Screen -->
+    <div id="screen-home" class="screen active">
+      <header class="screen-header">
+        <h1>היום</h1>
+      </header>
+      <div class="screen-content">
+        <div class="summary-card">
+          <div class="summary-goal">
+            <span class="summary-label">יעד יומי</span>
+            <span class="summary-value" id="home-goal">0 גרם</span>
+          </div>
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="progress-ring-bg" cx="60" cy="60" r="52" />
+              <circle class="progress-ring-fill" id="progress-ring-fill" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="progress-ring-text">
+              <span class="progress-consumed" id="home-consumed">0</span>
+              <span class="progress-unit">גרם</span>
+            </div>
+          </div>
+          <div class="summary-remaining" id="home-remaining">
+            נותרו <strong>0 גרם</strong>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="home-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>רשומות היום</h2>
+          <button class="btn btn-primary btn-add" id="btn-add-intake">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            הוסף צריכה
+          </button>
+        </div>
+
+        <div id="intake-list" class="record-list"></div>
+        <div id="intake-empty" class="empty-state" style="display:none;">
+          <div class="empty-icon">🍽️</div>
+          <p>עדיין לא הוספת צריכה היום</p>
+          <button class="btn btn-primary" id="btn-add-intake-empty">הוסף את הרשומה הראשונה</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Food Database Screen -->
+    <div id="screen-foods" class="screen">
+      <header class="screen-header">
+        <h1>מאגר מזון</h1>
+      </header>
+      <div class="screen-content">
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="food-search" placeholder="חיפוש מזון...">
+        </div>
+        <button class="btn btn-primary btn-full" id="btn-add-food">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          הוסף מזון חדש
+        </button>
+        <div id="food-list" class="record-list"></div>
+        <div id="food-empty" class="empty-state" style="display:none;">
+          <div class="empty-icon">📋</div>
+          <p>אין מזונות במאגר</p>
+          <button class="btn btn-primary" id="btn-add-food-empty">הוסף מזון ראשון</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="screen-settings" class="screen">
+      <header class="screen-header">
+        <h1>הגדרות</h1>
+      </header>
+      <div class="screen-content">
+        <div class="form-card">
+          <div class="form-group">
+            <label for="settings-goal">יעד חלבון יומי (גרם)</label>
+            <input type="number" id="settings-goal" min="1" step="any" placeholder="לדוגמה: 150">
+          </div>
+          <button class="btn btn-primary btn-full" id="btn-save-settings">שמור</button>
+          <div id="settings-success" class="success-msg" style="display:none;">היעד נשמר בהצלחה!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none;">
+      <div class="modal" id="modal">
+        <!-- Food Form -->
+        <div id="modal-food-form" style="display:none;">
+          <h2 id="food-form-title">הוסף מזון</h2>
+          <div class="form-group">
+            <label for="food-name">שם המזון</label>
+            <input type="text" id="food-name" placeholder="לדוגמה: ביצה">
+            <span class="error-msg" id="error-food-name"></span>
+          </div>
+          <div class="form-group">
+            <label>סוג חישוב</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="protein-mode" value="per_unit" checked>
+                <span class="radio-custom"></span>
+                חלבון ליחידה
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="protein-mode" value="per_100g">
+                <span class="radio-custom"></span>
+                חלבון ל-100 גרם
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="food-protein">ערך חלבון (גרם)</label>
+            <input type="number" id="food-protein" min="0.01" step="any" placeholder="לדוגמה: 6">
+            <span class="error-msg" id="error-food-protein"></span>
+          </div>
+          <div class="form-group" id="unit-name-group">
+            <label for="food-unit">שם היחידה</label>
+            <input type="text" id="food-unit" placeholder="לדוגמה: ביצה, כוס, פיתה">
+            <span class="error-msg" id="error-food-unit"></span>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="btn-save-food">שמור</button>
+            <button class="btn btn-secondary" id="btn-cancel-food">ביטול</button>
+          </div>
+        </div>
+
+        <!-- Intake Form -->
+        <div id="modal-intake-form" style="display:none;">
+          <h2 id="intake-form-title">הוסף צריכה</h2>
+          <div id="intake-no-foods" class="empty-state-inline" style="display:none;">
+            <p>אין מזונות במאגר. יש ליצור מזון חדש קודם.</p>
+            <button class="btn btn-primary" id="btn-goto-foods-from-intake">עבור למאגר מזון</button>
+          </div>
+          <div id="intake-form-fields">
+            <div class="form-group">
+              <label for="intake-food-select">בחר מזון</label>
+              <select id="intake-food-select">
+                <option value="">-- בחר מזון --</option>
+              </select>
+              <span class="error-msg" id="error-intake-food"></span>
+            </div>
+            <div class="form-group" id="intake-amount-group" style="display:none;">
+              <label for="intake-amount" id="intake-amount-label">כמות</label>
+              <input type="number" id="intake-amount" min="0.01" step="any" placeholder="">
+              <span class="error-msg" id="error-intake-amount"></span>
+            </div>
+            <div class="protein-preview" id="intake-preview" style="display:none;">
+              <span class="preview-label">חלבון מחושב:</span>
+              <span class="preview-value" id="intake-calc-protein">0 גרם</span>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary" id="btn-save-intake">שמור</button>
+              <button class="btn btn-secondary" id="btn-cancel-intake">ביטול</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delete Confirmation -->
+        <div id="modal-confirm" style="display:none;">
+          <h2>אישור מחיקה</h2>
+          <p id="confirm-message">האם אתה בטוח שברצונך למחוק?</p>
+          <div class="modal-actions">
+            <button class="btn btn-danger" id="btn-confirm-delete">מחק</button>
+            <button class="btn btn-secondary" id="btn-confirm-cancel">ביטול</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
